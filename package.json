@@ -1,0 +1,10 @@
+
+{
+  "name": "jal-rakshana",
+  "version": "1.0.0",
+  "description": "Water Conservation and Management System",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}
