@@ -167,7 +167,7 @@ function handleApi(req, res, pathname) {
   res.end(JSON.stringify({ error: 'Unknown API endpoint' }));
 }
 
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`=======================================================`);
   console.log(` Jal Rakshana - Water Conservation & Management System`);
   console.log(` College CSE Project Server`);
