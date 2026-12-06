@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jal Rakshana | Water Conservation & Management System</title>
+  <meta name="description" content="College CSE Final Year / Capstone Demonstration Project - Jal Rakshana: Water Conservation & Management System, IoT Inflow Management, Rainwater Harvesting, and Household Water Budgeting.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Project Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       Top Navigation Bar
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">
+        <div class="brand-icon">
+          <i class="fa-solid fa-droplet"></i>
+        </div>
+        <span>Jal Rakshana</span>
+        <span class="brand-badge">CSE-PROJECT</span>
+      </a>
+
+      <!-- Mobile Navigation Hamburger Toggle -->
+      <button class="mobile-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links" id="nav-links">
+        <li class="nav-item"><a href="#home" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li class="nav-item"><a href="#awareness"><i class="fa-solid fa-lightbulb"></i> Awareness & Tips</a></li>
+        <li class="nav-item"><a href="#calculator"><i class="fa-solid fa-calculator"></i> Water Calculator</a></li>
+        <li class="nav-item"><a href="#rainwater"><i class="fa-solid fa-cloud-showers-heavy"></i> Rainwater</a></li>
+        <li class="nav-item"><a href="#recycling"><i class="fa-solid fa-recycle"></i> Recycling</a></li>
+        <li class="nav-item"><a href="#dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+        <li class="nav-item"><a href="#govt-supply"><i class="fa-solid fa-bell"></i> Municipal Inflow</a></li>
+      </ul>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <button class="btn btn-primary btn-sm" id="btn-open-project-modal">
+          <i class="fa-solid fa-graduation-cap"></i> Project Docs & Viva
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       1. HERO SECTION (Water-Themed Design with Animated Tank & Stats)
+       ======================================================================== -->
+  <section class="hero-section" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge-pill">
+          <span class="pulse-dot"></span>
+          <span>Jal Rakshana · Water Conservation & Management System</span>
+        </div>
+        <h1 class="hero-title">
+          Preserve Every Drop with <br>
+          <span class="gradient-text">Intelligent Water Management</span>
+        </h1>
+        <p class="hero-subtitle">
+          An interactive engineering solution designed for households and urban communities. Track your water footprint, simulate zero-overflow municipal supply capture, harvest rainwater, and recycle greywater efficiently.
+        </p>
+
+        <div class="hero-btns">
+          <a href="#calculator" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-calculator"></i> Calculate Water Footprint
+          </a>
+          <a href="#govt-supply" class="btn btn-eco btn-lg">
+            <i class="fa-solid fa-microchip"></i> Municipal Supply Simulator
+          </a>
+          <a href="#dashboard" class="btn btn-outline btn-lg">
+            <i class="fa-solid fa-chart-line"></i> View Live Dashboard
+          </a>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="highlight-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Real-time Leak Detection</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Zero-Overflow Automation</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>BIS 135L Benchmark Aligned</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual: Real-Time Sump Tank Live Monitor -->
+      <div class="hero-visual">
+        <div class="floating-pill pill-1">
+          <i class="fa-solid fa-shield-halved" style="color: var(--green-600); font-size: 1.2rem;"></i>
+          <div>
+            <div style="font-size: 0.75rem; color: var(--slate-500);">Auto Overflow Shield</div>
+            <div style="color: var(--green-700);">Zero Water Wasted</div>
+          </div>
+        </div>
+
+        <div class="water-tank-card">
+          <div class="water-tank-header">
+            <div>
+              <h3 style="font-size: 1.15rem; color: var(--slate-900);">Overhead Storage Tank</h3>
+              <p style="font-size: 0.8rem; color: var(--slate-500);">Live Telemetry Node #1 (ESP32)</p>
+            </div>
+            <div class="tank-status-badge">
+              <i class="fa-solid fa-signal" style="color: var(--blue-600);"></i> Live IoT Sync
+            </div>
+          </div>
+
+          <div class="tank-gauge-container">
+            <div class="tank-visual">
+              <div class="tank-markers">
+                <span>100%</span>
+                <span>75%</span>
+                <span>50%</span>
+                <span>25%</span>
+              </div>
+              <div class="tank-water" id="hero-tank-water" style="height: 76%;"></div>
+            </div>
+
+            <div class="tank-details">
+              <div class="tank-metric">
+                <div class="tank-metric-title">Current Storage</div>
+                <div class="tank-metric-value" id="hero-tank-storage-val">760 / 1000 L</div>
+              </div>
+              <div class="tank-metric">
+                <div class="tank-metric-title">Today's Consumption</div>
+                <div class="tank-metric-value" id="hero-tank-consumption-val" style="color: var(--green-700);">410 Liters</div>
+              </div>
+              <div class="tank-metric">
+                <div class="tank-metric-title">Inflow Solenoid Valve</div>
+                <div class="tank-metric-value" style="font-size: 1rem; color: var(--blue-700);">
+                  <i class="fa-solid fa-circle-check" style="color: var(--green-600);"></i> Standby Ready
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-pill pill-2">
+          <i class="fa-solid fa-cloud-rain" style="color: var(--blue-600); font-size: 1.2rem;"></i>
+          <div>
+            <div style="font-size: 0.75rem; color: var(--slate-500);">RWH Potential</div>
+            <div style="color: var(--blue-700);">+82,000 L / Year</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gentle Wave Divider -->
+    <div class="hero-waves">
+      <svg viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none">
+        <path d="M0,32L48,42.7C96,53,192,75,288,80C384,85,480,75,576,58.7C672,43,768,21,864,21.3C960,21,1056,43,1152,53.3C1248,64,1344,64,1392,64L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" fill="#ffffff"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       Impact Statistics Ticker
+       ======================================================================== -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <i class="fa-solid fa-hand-holding-droplet"></i>
+          </div>
+          <div class="stat-number">450,000+</div>
+          <div class="stat-label">Liters Saved Community-Wide</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <i class="fa-solid fa-house-chimney-user"></i>
+          </div>
+          <div class="stat-number">1,420+</div>
+          <div class="stat-label">Active Monitored Households</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon cyan">
+            <i class="fa-solid fa-cloud-rain"></i>
+          </div>
+          <div class="stat-number">98,200 L</div>
+          <div class="stat-label">Rainwater Harvested & Recharged</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon amber">
+            <i class="fa-solid fa-shield-virus"></i>
+          </div>
+          <div class="stat-number">0%</div>
+          <div class="stat-label">Overflow Wastage via Smart Inflow</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       2. WATER CONSERVATION AWARENESS & TIPS SECTION
+       ======================================================================== -->
+  <section class="section bg-alt" id="awareness">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag green">
+          <i class="fa-solid fa-seedling"></i> Conservation Knowledge
+        </span>
+        <h2 class="section-title">Water Conservation Awareness & Smart Habits</h2>
+        <p class="section-desc">
+          Small, actionable changes in everyday household routines yield thousands of liters of freshwater savings every month.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="tips-categories">
+        <button class="filter-btn active" data-cat="all">
+          <i class="fa-solid fa-border-all"></i> All Tips (12)
+        </button>
+        <button class="filter-btn" data-cat="bathroom">
+          <i class="fa-solid fa-bath"></i> Bathroom & Showers
+        </button>
+        <button class="filter-btn" data-cat="kitchen">
+          <i class="fa-solid fa-kitchen-set"></i> Kitchen & Cooking
+        </button>
+        <button class="filter-btn" data-cat="garden">
+          <i class="fa-solid fa-plant-wilt"></i> Garden & Outdoor
+        </button>
+        <button class="filter-btn" data-cat="plumbing">
+          <i class="fa-solid fa-wrench"></i> Plumbing & Leak Checks
+        </button>
+      </div>
+
+      <!-- Tips Cards Grid -->
+      <div class="tips-grid" id="tips-grid">
+        <!-- Tip 1 -->
+        <div class="tip-card" data-cat="bathroom">
+          <div class="tip-header">
+            <div class="tip-icon"><i class="fa-solid fa-shower"></i></div>
+            <span class="tip-badge">Save ~35 L / Day</span>
+          </div>
+          <h3 class="tip-title">Install Tap Aerators & Low-Flow Heads</h3>
+          <p class="tip-desc">Standard faucets pour 15 liters/min. Faucet aerators mix air into water stream, cutting flow to 6 L/min while keeping identical water pressure.</p>
+          <div class="tip-savings">
+            <i class="fa-solid fa-coins"></i> Pays for itself in under 2 months of utility bills.
+          </div>
+        </div>
+
+        <!-- Tip 2 -->
+        <div class="tip-card" data-cat="bathroom">
+          <div class="tip-header">
+            <div class="tip-icon"><i class="fa-solid fa-toilet"></i></div>
+            <span class="tip-badge">Save ~25 L / Day</span>
+          </div>
+          <h3 class="tip-title">Dual-Flush Toilet Cisterns</h3>
+          <p class="tip-desc">Single flushes dump 10-12 Liters every single time. Dual-flush mechanisms use only 3 Liters for liquid and 6 Liters for solid waste.</p>
+          <div class="tip-savings">
+            <i class="fa-solid fa-droplet"></i> Reduces household toilet water demand by up to 55%.
+          </div>
+        </div>
+
+        <!-- Tip 3 -->
+        <div class="tip-card" data-cat="kitchen">
+          <div class="tip-header">
+            <div class="tip-icon"><i class="fa-solid fa-sink"></i></div>
+            <span class="tip-badge">Save ~20 L / Day</span>
+          </div>
+          <h3 class="tip-title">The Two-Basin Dishwashing Method</h3>
+          <p class="tip-desc">Leaving tap water running while scrubbing dishes wastes up to 40 Liters. Fill one bowl with soapy water and another with clean rinse water.</p>
+          <div class="tip-savings">
+            <i class="fa-solid fa-check"></i> Simple habit change requiring zero equipment investment.
+          </div>
+        </div>
+
+        <!-- Tip 4 -->
+        <div class="tip-card" data-cat="kitchen">
+          <div class="tip-header">
+            <div class="tip-icon"><i class="fa-solid fa-glass-water"></i></div>
+            <span class="tip-badge">Save ~15 L / Day</span>
+          </div>
+          <h3 class="tip-title">Harvest RO Filter Wastewater</h3>
+          <p class="tip-desc">Domestic Reverse Osmosis (RO) purifiers reject 3 to 4 liters of water for every 1 liter of drinking water produced. Route the reject pipe into a storage bucket.</p>
+          <div class="tip-savings">
+            <i class="fa-solid fa-recycle"></i> Ideal for floor mopping, utensil pre-wash, and balcony cleaning.
+          </div>
+        </div>
+
+        <!-- Tip 5 -->
+        <div class="tip-card" data-cat="garden">
+          <div class="tip-header">
+            <div class="tip-icon"><i class="fa-solid fa-sun"></i></div>
+            <span class="tip-badge">Save ~50 L / Day</span>
+          </div>
+          <h3 class="tip-title">Water Plants at Dawn or Dusk</h3>
+          <p class="tip-desc">Watering plants in direct midday sunlight causes up to 40% of water to evaporate before penetrating roots. Early morning watering ensures maximum soil hydration.</p>
+          <div class="tip-savings">
+            <i class="fa-solid fa-leaf"></i> Prevents leaf fungal scorching and stimulates deeper root growth.
+          </div>
+        </div>
+
+        <!-- Tip 6 -->
+        <div class="tip-card" data-cat="garden">
+          <div class="tip-header">
+            <div class="tip-icon"><i class="fa-solid fa-faucet-drip"></i></div>
+            <span class="tip-badge">Save ~65 L / Day</span>
+          </div>
+          <h3 class="tip-title">Drip Irrigation & Organic Mulch</h3>
+          <p class="tip-desc">Broadcast sprinkler heads spray water everywhere. Micro-drip tubing targets plant root zones directly, while coconut coir or wood mulch locks in soil moisture.</p>
+          <div class="tip-savings">
+            <i class="fa-solid fa-chart-line"></i> Reduces irrigation consumption by 60% compared to hoses.
+          </div>
+        </div>
+
+        <!-- Tip 7 -->
+        <div class="tip-card" data-cat="plumbing">
+          <div class="tip-header">
+            <div class="tip-icon"><i class="fa-solid fa-wrench"></i></div>
+            <span class="tip-badge">Save ~30 L / Tap / Day</span>
+          </div>
+          <h3 class="tip-title">Fix Dripping Taps Promptly</h3>
+          <p class="tip-desc">A single tap dripping at 1 drip per second wastes 30 liters per day (over 900 liters per month!). Usually caused by a 50-cent worn-out rubber washer.</p>
+          <div class="tip-savings">
+            <i class="fa-solid fa-clock"></i> Quick 5-minute DIY wrench repair stops massive silent loss.
+          </div>
+        </div>
+
+        <!-- Tip 8 -->
+        <div class="tip-card" data-cat="plumbing">
+          <div class="tip-header">
+            <div class="tip-icon"><i class="fa-solid fa-eye-dropper"></i></div>
+            <span class="tip-badge">Save ~100 L / Day</span>
+          </div>
+          <h3 class="tip-title">Food Coloring Toilet Leak Test</h3>
+          <p class="tip-desc">Put 4 drops of food color or turmeric into your toilet cistern without flushing. If color seeps into the bowl within 15 minutes, the flapper valve has an invisible leak.</p>
+          <div class="tip-savings">
+            <i class="fa-solid fa-shield"></i> Silent flapper leaks can waste up to 200 Liters daily unnoticed!
+          </div>
+        </div>
+
+        <!-- Tip 9 -->
+        <div class="tip-card" data-cat="bathroom">
+          <div class="tip-header">
+            <div class="tip-icon"><i class="fa-solid fa-stopwatch"></i></div>
+            <span class="tip-badge">Save ~40 L / Bath</span>
+          </div>
+          <h3 class="tip-title">The 4-Minute Shower Challenge</h3>
+          <p class="tip-desc">Every minute spent in a shower consumes 12-15 Liters. Cutting your shower time from 10 minutes to 4 minutes saves ~80 Liters per person per day.</p>
+          <div class="tip-savings">
+            <i class="fa-solid fa-heart"></i> Or switch to the traditional bucket bath (takes exactly 18 Liters).
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Habit Challenge Card -->
+      <div class="habit-tracker-card">
+        <div class="habit-header">
+          <div>
+            <h3 style="font-size: 1.35rem; color: var(--blue-900);">
+              <i class="fa-solid fa-clipboard-check" style="color: var(--green-600);"></i>
+              Daily Water-Saving Habit Tracker
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--slate-600); margin-top: 0.25rem;">
+              Check the water-smart habits you practiced today to calculate your daily conservation score:
+            </p>
+          </div>
+          <div class="habit-score-badge" id="habit-total-saved-score">
+            +0 L Saved Today!
+          </div>
+        </div>
+
+        <div class="habit-items-grid">
+          <label class="habit-checkbox-label">
+            <input type="checkbox" data-save="15">
+            <span class="habit-text">Turned off tap while brushing teeth</span>
+            <span class="habit-save-val">+15 L</span>
+          </label>
+
+          <label class="habit-checkbox-label">
+            <input type="checkbox" data-save="40">
+            <span class="habit-text">Bucket bath instead of long shower</span>
+            <span class="habit-save-val">+40 L</span>
+          </label>
+
+          <label class="habit-checkbox-label">
+            <input type="checkbox" data-save="25">
+            <span class="habit-text">Reused AC condensate or RO reject</span>
+            <span class="habit-save-val">+25 L</span>
+          </label>
+
+          <label class="habit-checkbox-label">
+            <input type="checkbox" data-save="50">
+            <span class="habit-text">Ran washing machine on full load only</span>
+            <span class="habit-save-val">+50 L</span>
+          </label>
+
+          <label class="habit-checkbox-label">
+            <input type="checkbox" data-save="30">
+            <span class="habit-text">Washed fruits/veggies in a bowl</span>
+            <span class="habit-save-val">+30 L</span>
+          </label>
+
+          <label class="habit-checkbox-label">
+            <input type="checkbox" data-save="100">
+            <span class="habit-text">Washed car using bucket instead of hose</span>
+            <span class="habit-save-val">+100 L</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Water Dos & Don'ts Matrix -->
+      <div class="dos-donts-grid">
+        <div class="dos-card">
+          <h3 class="do-dont-title" style="color: var(--green-700);">
+            <i class="fa-solid fa-circle-check"></i> Water Conservation DOS
+          </h3>
+          <ul class="do-list">
+            <li><i class="fa-solid fa-check"></i> <strong>DO install aerators:</strong> Reduces faucet flow rate by 50% with identical pressure.</li>
+            <li><i class="fa-solid fa-check"></i> <strong>DO check water meter before bed:</strong> If meter dials move overnight with taps closed, you have a leak.</li>
+            <li><i class="fa-solid fa-check"></i> <strong>DO reuse rinse water:</strong> Vegetables rinse water is free of detergent and nutritious for houseplants.</li>
+            <li><i class="fa-solid fa-check"></i> <strong>DO automate storage sumps:</strong> Use float valves and overflow diverters to prevent spills.</li>
+          </ul>
+        </div>
+
+        <div class="donts-card">
+          <h3 class="do-dont-title" style="color: var(--red-600);">
+            <i class="fa-solid fa-circle-xmark"></i> Water Wastage DON'TS
+          </h3>
+          <ul class="dont-list">
+            <li><i class="fa-solid fa-xmark"></i> <strong>DON'T use hosepipes for driveways:</strong> Sweeping with a broom saves 150 liters per cleaning session.</li>
+            <li><i class="fa-solid fa-xmark"></i> <strong>DON'T let taps run while shaving or washing dishes:</strong> Wastes 6-10 liters every unattended minute.</li>
+            <li><i class="fa-solid fa-xmark"></i> <strong>DON'T run half-empty washing machines:</strong> Each wash cycle uses 60-120 Liters regardless of load.</li>
+            <li><i class="fa-solid fa-xmark"></i> <strong>DON'T ignore slow-running toilet flappers:</strong> A leaking flapper costs money and empties overhead tanks.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. HOUSEHOLD WATER USAGE CALCULATOR
+       ======================================================================== -->
+  <section class="section" id="calculator">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag blue">
+          <i class="fa-solid fa-calculator"></i> Interactive Tool
+        </span>
+        <h2 class="section-title">Household Water Usage & Footprint Calculator</h2>
+        <p class="section-desc">
+          Estimate your family's daily and monthly water consumption. Compare your per-capita usage against national and global benchmarks and identify your biggest savings potential.
+        </p>
+      </div>
+
+      <div class="calc-wrapper">
+        <div class="calc-grid">
+          <!-- Form Panel -->
+          <div class="calc-form-panel">
+            <!-- Group 1: Household Structure -->
+            <div class="form-group-title">
+              <i class="fa-solid fa-people-roof"></i> 1. Household Size & Bathing
+            </div>
+
+            <div class="input-row">
+              <div class="input-field">
+                <label for="calc-members">Family Members: <span class="val-display" id="calc-members-val">4 Persons</span></label>
+                <input type="range" class="range-slider" id="calc-members" min="1" max="10" value="4">
+              </div>
+
+              <div class="input-field">
+                <label for="calc-shower-type">Bathing Method:</label>
+                <select class="input-control" id="calc-shower-type">
+                  <option value="bucket" selected>Bucket Bath (18-20 L fixed)</option>
+                  <option value="standard_shower">Standard Showerhead (15 L/min)</option>
+                  <option value="lowflow_shower">Eco Aerated Shower (7 L/min)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-row" id="calc-shower-time-row">
+              <div class="input-field" id="calc-shower-time-field" style="opacity: 0.5; transition: opacity 0.2s;">
+                <label for="calc-shower-time">Average Shower Duration: <span class="val-display" id="calc-shower-time-val">6 Mins</span></label>
+                <input type="range" class="range-slider" id="calc-shower-time" min="2" max="20" value="6" disabled>
+              </div>
+
+              <div class="input-field" id="calc-flush-type-field">
+                <label for="calc-flush-type">Toilet Flush Mechanism:</label>
+                <select class="input-control" id="calc-flush-type">
+                  <option value="single" selected>Standard Single Flush (10 L/flush)</option>
+                  <option value="dual">Dual Flush Cistern (4.5 L/flush)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Group 2: Kitchen & Laundry -->
+            <div class="form-group-title" style="margin-top: 1.5rem;">
+              <i class="fa-solid fa-utensils"></i> 2. Kitchen, Laundry & Appliances
+            </div>
+
+            <div class="input-row">
+              <div class="input-field">
+                <label for="calc-kitchen-method">Dishwashing Habit:</label>
+                <select class="input-control" id="calc-kitchen-method">
+                  <option value="running" selected>Continuous Running Tap (~38 L/day/person)</option>
+                  <option value="basin">Soak & Basin Rinse (~18 L/day/person)</option>
+                  <option value="dishwasher">Eco 5-Star Dishwasher (~12 L/day/person)</option>
+                </select>
+              </div>
+
+              <div class="input-field">
+                <label for="calc-wm-type">Washing Machine Type:</label>
+                <select class="input-control" id="calc-wm-type">
+                  <option value="top_load" selected>Top-Load Machine (~120 L/cycle)</option>
+                  <option value="front_load">Front-Load Eco (~55 L/cycle)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="input-field">
+                <label for="calc-laundry-loads">Laundry Cycles / Week: <span class="val-display" id="calc-laundry-loads-val">4 Loads/wk</span></label>
+                <input type="range" class="range-slider" id="calc-laundry-loads" min="1" max="14" value="4">
+              </div>
+
+              <div class="input-field">
+                <label for="calc-garden-mins">Lawn/Plant Watering: <span class="val-display" id="calc-garden-mins-val">10 Mins/day</span></label>
+                <input type="range" class="range-slider" id="calc-garden-mins" min="0" max="45" value="10">
+              </div>
+            </div>
+
+            <!-- Group 3: Outdoor & Leaks -->
+            <div class="form-group-title" style="margin-top: 1.5rem;">
+              <i class="fa-solid fa-car"></i> 3. Outdoor & Leak Conditions
+            </div>
+
+            <div class="input-row">
+              <div class="input-field">
+                <label for="calc-car-method">Vehicle Washing:</label>
+                <select class="input-control" id="calc-car-method">
+                  <option value="bucket" selected>Bucket & Sponge (25 L)</option>
+                  <option value="hose">Garden Hose Pipe (140 L)</option>
+                  <option value="none">No Vehicle / Commercial Wash (0 L)</option>
+                </select>
+              </div>
+
+              <div class="input-field">
+                <label for="calc-car-freq">Vehicle Wash Frequency:</label>
+                <select class="input-control" id="calc-car-freq">
+                  <option value="1">Once a week</option>
+                  <option value="2" selected>Twice a week</option>
+                  <option value="3">3+ times a week</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-field">
+              <label for="calc-leaks">Dripping Taps or Pipe Seepages: <span class="val-display" id="calc-leaks-val">1 Dripping Tap</span></label>
+              <input type="range" class="range-slider" id="calc-leaks" min="0" max="5" value="1">
+            </div>
+          </div>
+
+          <!-- Results Panel -->
+          <div class="calc-results-panel">
+            <div class="result-header">
+              <div class="result-kpi-box">
+                <div class="result-kpi-sub">Total Household Water Footprint</div>
+                <div class="result-kpi-main" id="calc-res-daily">480 L</div>
+                <div style="font-size: 0.88rem; color: var(--slate-600); margin-bottom: 0.6rem;">
+                  Monthly Total: <strong id="calc-res-monthly">14,400 L</strong>
+                </div>
+                <span class="result-status-tag status-moderate" id="calc-res-status">
+                  <i class="fa-solid fa-water"></i> Moderate Usage
+                </span>
+              </div>
+            </div>
+
+            <!-- Benchmark Bar -->
+            <div class="benchmark-bar-wrap">
+              <div class="benchmark-bar-label">
+                <span>Per Capita Consumption: <strong id="calc-res-percapita" style="color: var(--blue-700);">120 L</strong>/person/day</span>
+                <span id="calc-benchmark-text">vs 135 L Benchmark</span>
+              </div>
+              <div class="benchmark-track">
+                <div class="benchmark-fill" id="calc-benchmark-fill" style="width: 60%;"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--slate-500); margin-top: 4px;">
+                <span>0 L</span>
+                <span>100 L (Eco)</span>
+                <span>135 L (WHO/BIS Target)</span>
+                <span>200+ L (Wasteful)</span>
+              </div>
+            </div>
+
+            <!-- Breakdown Chart -->
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--slate-700); margin-bottom: 0.5rem;">
+              <i class="fa-solid fa-chart-pie" style="color: var(--blue-600);"></i> Consumption Breakdown
+            </div>
+            <div class="chart-box">
+              <canvas id="calc-breakdown-chart"></canvas>
+            </div>
+
+            <!-- Savings Recommendations Box -->
+            <div class="savings-recommendation-box" id="calc-savings-recommendations">
+              <!-- Dynamically rendered -->
+            </div>
+
+            <button class="btn btn-primary" id="btn-save-calc-to-dash" style="width: 100%; margin-top: auto;">
+              <i class="fa-solid fa-floppy-disk"></i> Apply & Sync to Analytics Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. RAINWATER HARVESTING (RWH) SECTION
+       ======================================================================== -->
+  <section class="section bg-soft-blue" id="rainwater">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag blue">
+          <i class="fa-solid fa-cloud-showers-heavy"></i> Renewable Fresh Water
+        </span>
+        <h2 class="section-title">Rainwater Harvesting Potential & System Design</h2>
+        <p class="section-desc">
+          Capture nature's purest water before it runs off into storm drains. Calculate your roof's harvestable potential and explore the engineering stages of an optimal RWH setup.
+        </p>
+      </div>
+
+      <div class="rwh-interactive-grid">
+        <!-- RWH Calculator Card -->
+        <div class="rwh-calc-card">
+          <h3 style="font-size: 1.25rem; color: var(--blue-900); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-calculator" style="color: var(--blue-600);"></i> RWH Harvestable Sizing Engine
+          </h3>
+
+          <div class="input-row">
+            <div class="input-field">
+              <label for="rwh-roof-area">Catchment Roof Area:</label>
+              <input type="number" class="input-control" id="rwh-roof-area" value="100" min="10" max="5000">
+            </div>
+            <div class="input-field">
+              <label for="rwh-roof-unit">Measurement Unit:</label>
+              <select class="input-control" id="rwh-roof-unit">
+                <option value="sqm" selected>Square Meters (m²)</option>
+                <option value="sqft">Square Feet (sq. ft)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <div class="input-field">
+              <label for="rwh-city-select">Select Region / Climate:</label>
+              <select class="input-control" id="rwh-city-select">
+                <option value="bengaluru" selected>Bengaluru (~970 mm/yr)</option>
+                <option value="mumbai">Mumbai (~2,200 mm/yr)</option>
+                <option value="chennai">Chennai (~1,400 mm/yr)</option>
+                <option value="delhi">Delhi (~710 mm/yr)</option>
+                <option value="kolkata">Kolkata (~1,600 mm/yr)</option>
+                <option value="hyderabad">Hyderabad (~820 mm/yr)</option>
+                <option value="pune">Pune (~750 mm/yr)</option>
+                <option value="jaipur">Jaipur (~600 mm/yr)</option>
+                <option value="kochi">Kochi (~3,000 mm/yr)</option>
+                <option value="custom">Custom Rainfall mm</option>
+              </select>
+            </div>
+
+            <div class="input-field">
+              <label for="rwh-rainfall-mm">Annual Rainfall (mm):</label>
+              <input type="number" class="input-control" id="rwh-rainfall-mm" value="970">
+            </div>
+          </div>
+
+          <div class="input-field" style="margin-bottom: 1.5rem;">
+            <label for="rwh-roof-type">Catchment Surface Runoff Material:</label>
+            <select class="input-control" id="rwh-roof-type">
+              <option value="concrete" selected>RCC Concrete Terrace (Runoff Coeff: 0.85)</option>
+              <option value="tiles">Glazed / Sloped Clay Tiles (Runoff Coeff: 0.80)</option>
+              <option value="metal">Corrugated GI / Metal Sheet (Runoff Coeff: 0.90)</option>
+              <option value="brick">Paved Brick / Terracotta Floor (Runoff Coeff: 0.70)</option>
+            </select>
+          </div>
+
+          <!-- Dynamic Output Banner -->
+          <div class="rwh-results-banner">
+            <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9;">
+              Annual Harvestable Rainwater
+            </div>
+            <div style="font-size: 2.35rem; font-weight: 800; line-height: 1.1; margin: 0.35rem 0;" id="rwh-res-yield-liters">
+              70,083 Liters
+            </div>
+            <div style="font-size: 0.85rem; opacity: 0.9;" id="rwh-res-yield-gallons">
+              18,514 Gallons / Year
+            </div>
+
+            <div class="rwh-results-grid">
+              <div class="rwh-mini-stat">
+                <span class="num" id="rwh-res-days-supported">140 Days</span>
+                <span class="lbl">Household Water Independence</span>
+              </div>
+              <div class="rwh-mini-stat">
+                <span class="num" id="rwh-res-tank-size">4,200 L</span>
+                <span class="lbl">Recommended Sump Tank</span>
+              </div>
+              <div class="rwh-mini-stat">
+                <span class="num" id="rwh-res-money-saved">₹ 10,512</span>
+                <span class="lbl">Estimated Water Bill Savings</span>
+              </div>
+              <div class="rwh-mini-stat">
+                <span class="num" id="rwh-res-co2-saved">28 kg CO₂</span>
+                <span class="lbl">Municipal Pumping Offset</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RWH Architecture Explorer -->
+        <div class="rwh-pipeline-card">
+          <h3 style="font-size: 1.25rem; color: var(--blue-900); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-network-wired" style="color: var(--blue-600);"></i> RWH Architecture & Filtration Flow
+          </h3>
+
+          <div class="rwh-pipeline-steps">
+            <div class="pipeline-step-item active" data-step="1">
+              <div class="step-number">1</div>
+              <div class="step-info">
+                <h4>Catchment Area (Terrace Roof)</h4>
+                <p>Clean sloped roof surface that receives initial raindrops.</p>
+              </div>
+            </div>
+
+            <div class="pipeline-step-item" data-step="2">
+              <div class="step-number">2</div>
+              <div class="step-info">
+                <h4>Conveyance Gutters & Leaf Mesh</h4>
+                <p>UV-stabilized PVC channels with stainless steel debris strainers.</p>
+              </div>
+            </div>
+
+            <div class="pipeline-step-item" data-step="3">
+              <div class="step-number">3</div>
+              <div class="step-info">
+                <h4>First-Flush Diverter</h4>
+                <p>Crucial chamber that dumps the initial 15 mins of dirt and bird droppings.</p>
+              </div>
+            </div>
+
+            <div class="pipeline-step-item" data-step="4">
+              <div class="step-number">4</div>
+              <div class="step-info">
+                <h4>Dual-Media Sand & Charcoal Filter</h4>
+                <p>Physical gravity filtration removing suspended solids down to 50 microns.</p>
+              </div>
+            </div>
+
+            <div class="pipeline-step-item" data-step="5">
+              <div class="step-number">5</div>
+              <div class="step-info">
+                <h4>Clean Storage Sump / Overhead Tank</h4>
+                <p>Food-grade tank with calm inlet to avoid disturbing floor sediment.</p>
+              </div>
+            </div>
+
+            <div class="pipeline-step-item" data-step="6">
+              <div class="step-number">6</div>
+              <div class="step-info">
+                <h4>Groundwater Recharge Borewell Pit</h4>
+                <p>Excess monsoon overflow replenishes depleted deep aquifers.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage Details Box -->
+          <div style="background: var(--white); border: 1px solid var(--blue-200); border-radius: var(--radius-lg); padding: 1.25rem; margin-top: 1.25rem;">
+            <h4 id="rwh-detail-stage-name" style="color: var(--blue-800); margin-bottom: 0.35rem;">1. Catchment Area (Rooftop / Terrace)</h4>
+            <p id="rwh-detail-stage-desc" style="font-size: 0.88rem; color: var(--slate-600); margin-bottom: 0.5rem;">
+              The surface that directly receives rainfall and routes it to collection gutters. Concrete, clay tiles, and corrugated metal sheets offer the highest runoff efficiency.
+            </p>
+            <div style="font-size: 0.8rem; background: var(--blue-50); padding: 0.4rem 0.75rem; border-radius: 6px; color: var(--blue-900); margin-bottom: 0.4rem;">
+              <strong>Specification:</strong> <span id="rwh-detail-stage-spec">Runoff Efficiency: 75% - 90%. Must be graded with 1:100 slope.</span>
+            </div>
+            <div style="font-size: 0.8rem; background: var(--green-50); padding: 0.4rem 0.75rem; border-radius: 6px; color: var(--green-800);">
+              <strong>Maintenance:</strong> <span id="rwh-detail-stage-maint">Clean roof before monsoon season begins.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. WATER RECYCLING & REUSE SECTION
+       ======================================================================== -->
+  <section class="section" id="recycling">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag green">
+          <i class="fa-solid fa-recycle"></i> Circular Water Economy
+        </span>
+        <h2 class="section-title">Water Recycling & Domestic Reuse Systems</h2>
+        <p class="section-desc">
+          Between 50% to 70% of household wastewater is greywater (from sinks, showers, and laundry) which can be purified naturally on-site and safely reused.
+        </p>
+      </div>
+
+      <!-- Reuse Safety Matrix Cards -->
+      <div class="reuse-matrix-grid">
+        <div class="reuse-card">
+          <span class="reuse-badge safe"><i class="fa-solid fa-circle-check"></i> Safe for Unrestricted Reuse</span>
+          <h3 style="color: var(--green-800);">AC Condensate & RO Reject</h3>
+          <p>Condensation dripping from air conditioner coils is essentially distilled water, while RO reject has moderate mineral salt content.</p>
+          <ul class="reuse-check-list">
+            <li class="allowed"><i class="fa-solid fa-circle-check"></i> Floor Mopping & Tile Cleaning</li>
+            <li class="allowed"><i class="fa-solid fa-circle-check"></i> Vehicle Washing & Glass Cleaning</li>
+            <li class="allowed"><i class="fa-solid fa-circle-check"></i> Garden & Ornamental Plants</li>
+            <li class="forbidden"><i class="fa-solid fa-circle-xmark"></i> Direct Human Drinking</li>
+          </ul>
+        </div>
+
+        <div class="reuse-card">
+          <span class="reuse-badge moderate"><i class="fa-solid fa-filter"></i> Requires Basic Bio-Sand Filtration</span>
+          <h3 style="color: var(--blue-800);">Shower & Handwash Greywater</h3>
+          <p>Contains trace soap lather, skin cells, and low pathogens. Once passed through sand and charcoal, it is clean and clear.</p>
+          <ul class="reuse-check-list">
+            <li class="allowed"><i class="fa-solid fa-circle-check"></i> Toilet Cistern Flushing</li>
+            <li class="allowed"><i class="fa-solid fa-circle-check"></i> Lawns & Tree Sub-surface Irrigation</li>
+            <li class="forbidden"><i class="fa-solid fa-circle-xmark"></i> Vegetable Leaf Spraying</li>
+            <li class="forbidden"><i class="fa-solid fa-circle-xmark"></i> Cooking or Utensil Rinsing</li>
+          </ul>
+        </div>
+
+        <div class="reuse-card">
+          <span class="reuse-badge caution"><i class="fa-solid fa-triangle-exclamation"></i> Blackwater (Strictly Segregated)</span>
+          <h3 style="color: #92400e;">Toilet & Kitchen Grease Water</h3>
+          <p>Contains high bacterial pathogen load, fecal coliforms, and organic oils. Must enter municipal sewage or biogas septic digestion.</p>
+          <ul class="reuse-check-list">
+            <li class="forbidden"><i class="fa-solid fa-circle-xmark"></i> NEVER Mix with Domestic Greywater</li>
+            <li class="forbidden"><i class="fa-solid fa-circle-xmark"></i> NEVER Spray on Edible Gardens</li>
+            <li class="allowed"><i class="fa-solid fa-circle-check"></i> Full Tertiary Sewage Treatment Plant (STP)</li>
+            <li class="allowed"><i class="fa-solid fa-circle-check"></i> Anaerobic Biogas Generation</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive DIY Bio-Sand Filter Simulator -->
+      <div class="biofilter-container">
+        <div>
+          <div class="filter-visual-tube">
+            <div class="filter-layer layer-water" data-layer="water">
+              <span>Water Head (5cm)</span>
+            </div>
+            <div class="filter-layer layer-sand" data-layer="sand">
+              <span>Fine Sand Biolayer (45cm)</span>
+            </div>
+            <div class="filter-layer layer-carbon" data-layer="carbon">
+              <span>Activated Carbon (15cm)</span>
+            </div>
+            <div class="filter-layer layer-gravel" data-layer="gravel">
+              <span>Coarse Gravel (15cm)</span>
+            </div>
+            <div class="filter-outflow">
+              <i class="fa-solid fa-arrow-down"></i> Clean Treated Effluent
+            </div>
+          </div>
+          <p style="text-align: center; font-size: 0.78rem; color: var(--slate-500); margin-top: 0.75rem;">
+            <i class="fa-solid fa-hand-pointer"></i> Click any filtration layer to inspect its mechanism
+          </p>
+        </div>
+
+        <div class="filter-explanation">
+          <span class="section-tag green">
+            <i class="fa-solid fa-microscope"></i> Low-Cost Appropriate Technology
+          </span>
+          <h3 id="biofilter-active-layer-title">Biolayer & Fine Sand Matrix (40 - 50 cm)</h3>
+          <p id="biofilter-active-layer-desc" style="font-size: 0.95rem; color: var(--slate-700); margin-bottom: 1rem; line-height: 1.7;">
+            The biological active zone (Schmutzdecke) develops naturally within the top 2 inches of sand within 10-14 days. Beneficial aerobic microorganisms consume viruses, bacteria, and organic matter without requiring any chemical chlorine.
+          </p>
+
+          <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.15rem; margin-bottom: 1.25rem;">
+            <div style="font-size: 0.82rem; font-weight: 700; color: var(--blue-800); text-transform: uppercase;">
+              Filtration Efficacy
+            </div>
+            <div id="biofilter-active-layer-action" style="font-size: 0.9rem; color: var(--slate-700); margin-top: 0.25rem;">
+              Traps 99% of Giardia and Cryptosporidium cysts and reduces turbidity to &lt; 1 NTU.
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--slate-600);">
+              <i class="fa-solid fa-check" style="color: var(--green-600);"></i> 0 Electricity Needed
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--slate-600);">
+              <i class="fa-solid fa-check" style="color: var(--green-600);"></i> 10+ Year Durability
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--slate-600);">
+              <i class="fa-solid fa-check" style="color: var(--green-600);"></i> Natural Gravity Feed
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. ANALYTICS DASHBOARD (Water Saved vs Water Used)
+       ======================================================================== -->
+  <section class="section bg-alt" id="dashboard">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag blue">
+          <i class="fa-solid fa-chart-line"></i> Real-Time Telemetry & Insights
+        </span>
+        <h2 class="section-title">Household Water Analytics Dashboard</h2>
+        <p class="section-desc">
+          Live monitoring of daily consumption versus conservation milestones. Track cumulative liters saved, manage your daily budget, and generate official water audit reports.
+        </p>
+      </div>
+
+      <!-- Controls & Quick Actions -->
+      <div class="dash-controls-bar">
+        <div>
+          <span style="font-size: 0.85rem; font-weight: 700; color: var(--slate-700);">Current Telemetry Node:</span>
+          <span style="background: var(--blue-100); color: var(--blue-800); font-size: 0.8rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-left: 0.4rem;">
+            Household Meter #ESP-449
+          </span>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button class="btn btn-primary btn-sm" id="btn-open-log-modal">
+            <i class="fa-solid fa-plus"></i> Log Water Action
+          </button>
+          <button class="btn btn-outline btn-sm" id="btn-export-audit-report">
+            <i class="fa-solid fa-file-pdf"></i> Export Water Audit Report
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards Grid -->
+      <div class="dash-kpis-grid">
+        <!-- KPI 1 -->
+        <div class="kpi-card blue">
+          <div class="kpi-header">
+            <span class="kpi-title">Water Used Today</span>
+            <i class="fa-solid fa-faucet" style="color: var(--blue-600);"></i>
+          </div>
+          <div class="kpi-value" id="dash-used-today">410 L</div>
+          <div class="kpi-trend neutral" id="dash-quota-ratio">
+            410 / 500 L Target Budget
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="kpi-card green">
+          <div class="kpi-header">
+            <span class="kpi-title">Water Saved Today</span>
+            <i class="fa-solid fa-arrow-down" style="color: var(--green-600);"></i>
+          </div>
+          <div class="kpi-value" style="color: var(--green-700);" id="dash-saved-today">+135 L</div>
+          <div class="kpi-trend positive">
+            <i class="fa-solid fa-arrow-trend-up"></i> 18% Better than Average
+          </div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="kpi-card cyan">
+          <div class="kpi-header">
+            <span class="kpi-title">Saved This Month</span>
+            <i class="fa-solid fa-calendar-check" style="color: #06b6d4;"></i>
+          </div>
+          <div class="kpi-value" id="dash-saved-month">3,850 L</div>
+          <div class="kpi-trend positive">
+            <i class="fa-solid fa-leaf"></i> Equivalent to 19 Full Bathtubs
+          </div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="kpi-card amber">
+          <div class="kpi-header">
+            <span class="kpi-title">Conservation Efficiency</span>
+            <i class="fa-solid fa-award" style="color: var(--amber-500);"></i>
+          </div>
+          <div class="kpi-value" id="dash-efficiency">82%</div>
+          <div class="kpi-trend positive" id="dash-efficiency-rating">
+            <i class="fa-solid fa-circle-check"></i> Rating: Excellent (Grade A)
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Charts Grid -->
+      <div class="dash-charts-grid">
+        <!-- Chart 1: 7-Day Trend -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3 class="chart-card-title">
+              <i class="fa-solid fa-chart-column" style="color: var(--blue-600);"></i>
+              7-Day Consumption vs Conservation Trend
+            </h3>
+            <span style="font-size: 0.78rem; color: var(--slate-500);">Volume in Liters</span>
+          </div>
+          <div class="chart-container-large">
+            <canvas id="chart-usage-trend"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Category Breakdown -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3 class="chart-card-title">
+              <i class="fa-solid fa-pie-chart" style="color: var(--green-600);"></i>
+              Consumption by Activity
+            </h3>
+            <span style="font-size: 0.78rem; color: var(--slate-500);">Live Breakdown</span>
+          </div>
+          <div class="chart-container-donut">
+            <canvas id="chart-dash-breakdown"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity Log Table -->
+      <div class="activity-log-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+          <h3 style="font-size: 1.15rem; color: var(--slate-900);">
+            <i class="fa-solid fa-clock-rotate-left" style="color: var(--blue-600);"></i>
+            Water Conservation Activity Log
+          </h3>
+          <span style="font-size: 0.82rem; color: var(--slate-500);">Auto-synced with localStorage</span>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Action Taken</th>
+                <th>Category</th>
+                <th>Timestamp</th>
+                <th>Impact</th>
+              </tr>
+            </thead>
+            <tbody id="dash-log-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. UNEXPECTED GOVT MUNICIPAL WATER SUPPLY & OVERFLOW PREVENTION (CSE FEATURE)
+       ======================================================================== -->
+  <section class="section govt-supply-section" id="govt-supply">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag red">
+          <i class="fa-solid fa-triangle-exclamation"></i> Critical Real-World Engineering Problem
+        </span>
+        <h2 class="section-title">Automated Municipal Inflow Capture & Zero-Overflow System</h2>
+        <p class="section-desc">
+          How to eliminate thousands of liters of clean water wastage when municipal (Corporation / Jal Board) water arrives unannounced during late night or early morning hours.
+        </p>
+      </div>
+
+      <!-- Real-World Problem Box -->
+      <div class="problem-highlight-card">
+        <div class="problem-icon">
+          <i class="fa-solid fa-faucet-drip"></i>
+        </div>
+        <div>
+          <h3 style="font-size: 1.25rem; color: #9a3412; margin-bottom: 0.35rem;">
+            The 3:00 AM Municipal Supply Overflow Crisis
+          </h3>
+          <p style="font-size: 0.92rem; color: var(--slate-700); line-height: 1.6;">
+            In most developing cities, municipal tap water does not run 24x7. It arrives unpredictably — often at 2:30 AM or 4:00 AM. 
+            <strong>The disaster:</strong> While families are asleep, overhead storage tanks fill to capacity within 25 minutes and violently overflow onto roofs and into street drains for hours, wasting 800 to 3,000 Liters in a single night. Alternatively, if motors are not turned on, families miss their entire 3-day water quota!
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive IoT Hardware & Software Simulation Sandbox -->
+      <div class="iot-simulation-board">
+        <div class="iot-header">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
+              <span style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.4); letter-spacing: 0.5px;">
+                <i class="fa-solid fa-laptop-code"></i> SOFTWARE SIMULATOR / DIGITAL TWIN
+              </span>
+            </div>
+            <h3 style="font-size: 1.35rem; color: var(--white); display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fa-solid fa-microchip" style="color: #38bdf8;"></i>
+              IoT Municipal Supply Inflow Simulator
+            </h3>
+            <p style="font-size: 0.85rem; color: var(--slate-400);">Virtual simulation modeling real-world ESP32 Microcontroller, YF-S201 Flow Sensor, 12V Solenoid Valve & HC-SR04 Sensor</p>
+          </div>
+
+          <!-- Mode Toggle -->
+          <div class="iot-mode-toggle">
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--slate-400);">MODE:</span>
+            <button class="btn btn-sm btn-eco active" id="iot-mode-smart">
+              <i class="fa-solid fa-robot"></i> Smart IoT Auto-Cutoff
+            </button>
+            <button class="btn btn-sm btn-outline" id="iot-mode-legacy" style="background: transparent; color: var(--slate-300); border-color: var(--slate-600);">
+              <i class="fa-solid fa-triangle-exclamation"></i> Legacy Manual System
+            </button>
+          </div>
+        </div>
+
+        <!-- IoT Node Pipeline Graphics -->
+        <div class="iot-pipeline-graphic">
+          <!-- Node 1: Inlet Sensor -->
+          <div class="iot-node" id="iot-node-sensor">
+            <div class="node-icon-circle">
+              <i class="fa-solid fa-gauge-high"></i>
+            </div>
+            <strong style="font-size: 0.95rem; color: var(--white);">Inflow Pressure Sensor</strong>
+            <p style="font-size: 0.78rem; color: var(--slate-400); margin-top: 2px;">Municipal Main Inlet (YF-S201)</p>
+            <span class="node-status-label" id="iot-status-sensor" style="color: #38bdf8;">STANDBY</span>
+          </div>
+
+          <!-- Node 2: Solenoid Valve -->
+          <div class="iot-node" id="iot-node-valve">
+            <div class="node-icon-circle">
+              <i class="fa-solid fa-shuffle"></i>
+            </div>
+            <strong style="font-size: 0.95rem; color: var(--white);">Motorized Solenoid Valve</strong>
+            <p style="font-size: 0.78rem; color: var(--slate-400); margin-top: 2px;">12V High-Torque Brass Valve</p>
+            <span class="node-status-label" id="iot-status-valve" style="color: var(--slate-400);">CLOSED</span>
+          </div>
+
+          <!-- Node 3: Buzzer & Alert -->
+          <div class="iot-node" id="iot-node-buzzer">
+            <div class="node-icon-circle">
+              <i class="fa-solid fa-volume-high"></i>
+            </div>
+            <strong style="font-size: 0.95rem; color: var(--white);">Intelligent Alarm & SMS</strong>
+            <p style="font-size: 0.78rem; color: var(--slate-400); margin-top: 2px;">Buzzer + Wi-Fi Push Alert</p>
+            <span class="node-status-label" id="iot-status-buzzer" style="color: var(--slate-400);">SILENT</span>
+          </div>
+
+          <!-- Node 4: Booster Pump -->
+          <div class="iot-node" id="iot-node-pump">
+            <div class="node-icon-circle">
+              <i class="fa-solid fa-plug-circle-bolt"></i>
+            </div>
+            <strong style="font-size: 0.95rem; color: var(--white);">Pump Dry-Run Relay</strong>
+            <p style="font-size: 0.78rem; color: var(--slate-400); margin-top: 2px;">Relay Channel (GPIO 23)</p>
+            <span class="node-status-label" id="iot-status-pump" style="color: var(--slate-400);">OFF</span>
+          </div>
+        </div>
+
+        <!-- Tank Preview & Counters in IoT Board -->
+        <div class="iot-tank-preview">
+          <div class="sim-tank-col">
+            <div class="sim-tank-graphic" id="iot-sim-tank-graphic">
+              <div class="sim-tank-level" id="iot-sim-tank-fill"></div>
+            </div>
+            <div>
+              <div style="font-size: 0.8rem; color: var(--slate-400); text-transform: uppercase;">Overhead Tank Level</div>
+              <div style="font-size: 2.2rem; font-weight: 800; color: #38bdf8;" id="iot-sim-tank-pct">35%</div>
+              <div style="font-size: 0.85rem; color: var(--slate-300);" id="iot-sim-tank-vol">350 / 1000 L</div>
+              <div style="font-size: 0.75rem; color: #a5f3fc; margin-top: 0.25rem;">Ultrasonic Echo: HC-SR04</div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div style="background: rgba(30, 41, 59, 0.8); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--slate-700);">
+              <div style="font-size: 0.75rem; color: var(--slate-400);">Water Captured Cleanly</div>
+              <div style="font-size: 1.5rem; font-weight: 800; color: #34d399;" id="iot-sim-captured">0 L</div>
+            </div>
+
+            <div style="background: rgba(30, 41, 59, 0.8); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--slate-700);">
+              <div style="font-size: 0.75rem; color: var(--slate-400);">Water Wasted Down Drain</div>
+              <div style="font-size: 1.5rem; font-weight: 800; color: #f87171;" id="iot-sim-wasted">0 L</div>
+            </div>
+
+            <div style="background: rgba(30, 41, 59, 0.8); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--slate-700);">
+              <div style="font-size: 0.75rem; color: var(--slate-400);">Current Inflow Rate</div>
+              <div style="font-size: 1.15rem; font-weight: 700; color: var(--white);" id="iot-sim-flowrate">0 L/min</div>
+            </div>
+
+            <div style="background: rgba(30, 41, 59, 0.8); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--slate-700);">
+              <div style="font-size: 0.75rem; color: var(--slate-400);">Simulated Supply Time</div>
+              <div style="font-size: 1.15rem; font-weight: 700; color: #facc15;" id="iot-sim-time">02:45 AM</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulation Action Buttons -->
+        <div class="iot-action-panel">
+          <button class="btn btn-primary btn-lg" id="iot-btn-trigger">
+            <i class="fa-solid fa-play"></i> Simulate Supply Arrival (Midnight 2:45 AM)
+          </button>
+          <button class="btn btn-outline btn-lg" id="iot-btn-stop" style="background: transparent; color: var(--white); border-color: var(--slate-600);">
+            <i class="fa-solid fa-stop"></i> Stop Supply
+          </button>
+          <button class="btn btn-outline btn-lg" id="iot-btn-reset" style="background: transparent; color: var(--slate-400); border-color: var(--slate-700);">
+            <i class="fa-solid fa-rotate-right"></i> Reset Simulation
+          </button>
+        </div>
+
+        <!-- Live Terminal Stream -->
+        <div class="iot-live-log" id="iot-terminal-log">
+          <div style="color: #64748b;">[Ready] System idle. Click "Simulate Supply Arrival" to test detection and cut-off.</div>
+        </div>
+      </div>
+
+      <!-- CSE Engineering System Architecture: 3 Pillars -->
+      <div class="cse-arch-grid">
+        <!-- Card 1: Hardware Sensors -->
+        <div class="arch-card">
+          <h4><i class="fa-solid fa-microchip"></i> 1. Sensing & Early Detection</h4>
+          <p>
+            An optical/Hall-effect flow sensor (YF-S201) and pressure switch are placed on the municipal main line before the sump. Within 5 seconds of water arrival, line pressure triggers an external interrupt on the ESP32 microcontroller.
+          </p>
+          <div class="code-snippet-box">
+attachInterrupt(digitalPinToInterrupt(FLOW_PIN), pulseCounter, RISING);
+          </div>
+        </div>
+
+        <!-- Card 2: Automated Actuators -->
+        <div class="arch-card">
+          <h4><i class="fa-solid fa-gear"></i> 2. Auto-Cutoff Actuators</h4>
+          <p>
+            A 12V motorized ball valve or normally-closed solenoid valve opens automatically. When the ultrasonic level sensor (HC-SR04) detects the tank reached 95%, the microcontroller cuts relay power, shutting the valve instantly.
+          </p>
+          <div class="code-snippet-box">
+if (waterLevelPct &gt;= 95) {
+  digitalWrite(VALVE_RELAY, LOW); // Cutoff
+}
+          </div>
+        </div>
+
+        <!-- Card 3: Zero-Waste Passive Redirection -->
+        <div class="arch-card">
+          <h4><i class="fa-solid fa-arrow-down-up-across-line"></i> 3. Zero-Waste Redirection</h4>
+          <p>
+            Even in the rare event of mechanical valve failure, the tank's physical overflow port is not connected to the roof or street sewer! It is hard-plumbed directly into the ground recharge pit or garden storage tank.
+          </p>
+          <div class="code-snippet-box">
+// Passive overflow routed to aquifer recharge
+Overflow_Divert = Groundwater_Pit;
+          </div>
+        </div>
+      </div>
+
+      <!-- Embedded Firmware Code Tab -->
+      <div style="background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 1.75rem; margin-top: 2rem; box-shadow: var(--shadow-sm);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
+              <span style="background: rgba(16, 185, 129, 0.15); color: var(--green-700); font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--green-400); letter-spacing: 0.5px;">
+                <i class="fa-solid fa-microchip"></i> PHYSICAL EMBEDDED HARDWARE FIRMWARE
+              </span>
+            </div>
+            <h4 style="font-size: 1.15rem; color: var(--slate-900); display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fa-solid fa-code" style="color: var(--blue-600);"></i> ESP32 Arduino C++ Controller Firmware
+            </h4>
+            <p style="font-size: 0.82rem; color: var(--slate-500);">Complete embedded firmware ready for hardware demonstration and compilation in Arduino IDE.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btn-copy-arduino-code">
+            <i class="fa-solid fa-copy"></i> Copy C++ Code
+          </button>
+        </div>
+
+        <pre class="code-snippet-box" id="arduino-code-block" style="font-size: 0.82rem; max-height: 240px; overflow-y: auto;">
+#include &lt;WiFi.h&gt;
+
+// Pin Definitions
+#define FLOW_SENSOR_PIN   13 // Municipal line flow sensor
+#define TRIG_PIN          5  // HC-SR04 Ultrasonic Trigger
+#define ECHO_PIN          18 // HC-SR04 Ultrasonic Echo
+#define VALVE_RELAY_PIN   22 // 12V Solenoid Valve Relay
+#define PUMP_RELAY_PIN    23 // Booster Pump Motor Relay
+#define BUZZER_PIN        25 // Piezo Alert Buzzer
+
+volatile int pulseCount = 0;
+const int TANK_DEPTH_CM = 150; // Total tank depth
+
+void IRAM_ATTR flowPulseISR() {
+  pulseCount++;
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(FLOW_SENSOR_PIN, INPUT_PULLUP);
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(VALVE_RELAY_PIN, OUTPUT);
+  pinMode(PUMP_RELAY_PIN, OUTPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+
+  // Default safe state: Valve Closed, Pump Off
+  digitalWrite(VALVE_RELAY_PIN, LOW);
+  digitalWrite(PUMP_RELAY_PIN, LOW);
+
+  attachInterrupt(digitalPinToInterrupt(FLOW_SENSOR_PIN), flowPulseISR, RISING);
+  Serial.println("Jal Rakshana Municipal Inflow Supervisor Online.");
+}
+
+void loop() {
+  // Check if municipal supply arrived (flow detected)
+  if (pulseCount &gt; 5) {
+    pulseCount = 0;
+    handleGovtWaterArrival();
+  }
+  delay(1000);
+}
+
+void handleGovtWaterArrival() {
+  Serial.println("Govt Water Supply Detected! Opening Solenoid Valve...");
+  digitalWrite(VALVE_RELAY_PIN, HIGH); // Open intake valve
+  tone(BUZZER_PIN, 1000, 500);         // Beep alert
+
+  // Continuous level monitoring loop
+  while (true) {
+    int levelPct = measureTankLevel();
+    Serial.printf("Current Tank Level: %d %%\n", levelPct);
+
+    if (levelPct &gt;= 95) {
+      Serial.println("Target 95% threshold reached! Cutting off intake valve.");
+      digitalWrite(VALVE_RELAY_PIN, LOW); // Cut off
+      digitalWrite(PUMP_RELAY_PIN, LOW);  // Turn off pump
+      tone(BUZZER_PIN, 1500, 1000);       // Success tone
+      break;
+    }
+    delay(2000);
+  }
+}
+
+int measureTankLevel() {
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  long duration = pulseIn(ECHO_PIN, HIGH, 30000);
+  int distanceCm = duration * 0.034 / 2;
+  int waterHeight = TANK_DEPTH_CM - distanceCm;
+  return constrain((waterHeight * 100) / TANK_DEPTH_CM, 0, 100);
+}
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>
+            <i class="fa-solid fa-droplet" style="color: var(--blue-400);"></i>
+            Jal Rakshana
+          </h3>
+          <p>
+            A comprehensive Water Conservation & Management System created for college CSE project demonstrations. Combining software analytics with IoT automation.
+          </p>
+          <div style="font-size: 0.85rem; color: var(--slate-400);">
+            <i class="fa-solid fa-code"></i> Built with HTML5, CSS3, ES6+, Chart.js & Node.js
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Core Features</h4>
+          <ul class="footer-links">
+            <li><a href="#calculator">Water Footprint Calculator</a></li>
+            <li><a href="#rainwater">Rainwater Harvesting Sizing</a></li>
+            <li><a href="#recycling">Greywater Recycling Simulator</a></li>
+            <li><a href="#dashboard">Live Analytics Dashboard</a></li>
+            <li><a href="#govt-supply">Municipal Inflow Automation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>CSE Highlights</h4>
+          <ul class="footer-links">
+            <li><a href="#govt-supply">ESP32 Firmware Code</a></li>
+            <li><a href="#govt-supply">Ultrasonic Level Sensing</a></li>
+            <li><a href="#awareness">Daily Karma Tracker</a></li>
+            <li><a href="#recycling">Bio-Sand Filter Design</a></li>
+            <li><a href="#" onclick="JalRakshana.openProjectModal(); return false;">Viva Questions & Answers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Demonstration Info</h4>
+          <div style="font-size: 0.88rem; color: var(--slate-400); line-height: 1.7;">
+            <div><strong>Department:</strong> Computer Science & Engineering</div>
+            <div><strong>Domain:</strong> IoT & Sustainable Smart Systems</div>
+            <div><strong>Benchmark:</strong> 135 L/Capita/Day (BIS/WHO)</div>
+            <button class="btn btn-outline btn-sm" style="margin-top: 1rem; color: var(--white); border-color: var(--slate-600);" onclick="JalRakshana.openProjectModal()">
+              <i class="fa-solid fa-book-open"></i> Open Viva Guide
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Jal Rakshana - Water Conservation & Management System. College CSE Project.
+        </div>
+        <div>
+          Designed with Clean Blue, White & Green Aesthetics | Responsive Mobile & PC
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL 1: LOG WATER ACTIVITY MODAL
+       ======================================================================== -->
+  <div class="modal-overlay" id="modal-log-activity">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="btn-close-log-modal">&times;</button>
+      <h3 style="font-size: 1.35rem; color: var(--slate-900); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fa-solid fa-hand-holding-droplet" style="color: var(--green-600);"></i>
+        Log Water Conservation Action
+      </h3>
+      <p style="font-size: 0.88rem; color: var(--slate-600); margin-bottom: 1.5rem;">
+        Record an action you performed today to save freshwater. Your dashboard metrics will immediately reflect the update.
+      </p>
+
+      <form id="form-log-activity">
+        <div class="input-field" style="margin-bottom: 1.25rem;">
+          <label for="log-input-action">Description of Action Taken:</label>
+          <input type="text" class="input-control" id="log-input-action" placeholder="e.g. Fixed dripping washer on bathroom tap" required>
+        </div>
+
+        <div class="input-row">
+          <div class="input-field">
+            <label for="log-input-category">Category:</label>
+            <select class="input-control" id="log-input-category">
+              <option value="Leak Repair">Leak Repair</option>
+              <option value="Recycling">Water Recycling (RO/AC)</option>
+              <option value="Hardware">Hardware / Aerator Upgrade</option>
+              <option value="Behavioral">Habit Change / Bucket Wash</option>
+              <option value="Rainwater">Rainwater Collection</option>
+            </select>
+          </div>
+
+          <div class="input-field">
+            <label for="log-input-saved">Estimated Water Saved (Liters):</label>
+            <input type="number" class="input-control" id="log-input-saved" min="5" max="5000" value="40" required>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.75rem;">
+          <button type="submit" class="btn btn-primary" style="padding: 0.65rem 1.75rem;">
+            <i class="fa-solid fa-check"></i> Save to Dashboard
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: WATER AUDIT REPORT (PRINT / PDF READY)
+       ======================================================================== -->
+  <div class="modal-overlay" id="modal-audit-report">
+    <div class="modal-content modal-lg">
+      <button class="modal-close-btn" id="btn-close-audit-modal">&times;</button>
+      <div style="border-bottom: 2px solid var(--blue-600); padding-bottom: 1rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h2 style="font-size: 1.5rem; color: var(--blue-900);">Jal Rakshana Household Water Audit Certificate</h2>
+          <p style="font-size: 0.85rem; color: var(--slate-500);">Department of Computer Science & Engineering | Project Demonstration</p>
+        </div>
+        <div style="text-align: right;">
+          <span style="font-size: 0.85rem; font-weight: 700; color: var(--slate-700);" id="audit-report-date">November 2026</span>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.75rem;">
+        <div style="background: var(--slate-50); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--slate-200);">
+          <div style="font-size: 0.8rem; color: var(--slate-500); text-transform: uppercase;">Daily Consumption Rate</div>
+          <div style="font-size: 1.75rem; font-weight: 800; color: var(--blue-800);" id="audit-report-used">410 L/day</div>
+          <div style="font-size: 0.82rem; color: var(--slate-600); margin-top: 4px;">Within WHO/BIS recommended threshold</div>
+        </div>
+
+        <div style="background: var(--green-50); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--green-200);">
+          <div style="font-size: 0.8rem; color: var(--green-700); text-transform: uppercase;">Monthly Water Conserved</div>
+          <div style="font-size: 1.75rem; font-weight: 800; color: var(--green-800);" id="audit-report-saved">3,850 L/month</div>
+          <div style="font-size: 0.82rem; color: var(--green-700); margin-top: 4px;" id="audit-report-co2">1.54 kg CO₂ energy pumping offset</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1.5rem;">
+        <h4 style="font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--slate-800);">Audit Recommendations & Verification</h4>
+        <ul style="padding-left: 1.25rem; font-size: 0.9rem; color: var(--slate-700); line-height: 1.7;">
+          <li>Automated overflow shutoff logic tested and verified at 95% capacity.</li>
+          <li>Rainwater catchment conveyance system sized for 100 m² rooftop yield.</li>
+          <li>Dual-flush toilet fixtures and 6 L/min tap aerators installed across wet areas.</li>
+          <li>Overall Water Conservation Efficiency Score: <strong id="audit-report-score">82/100 (Grade A)</strong>.</li>
+        </ul>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 1rem; border-top: 1px solid var(--slate-200); padding-top: 1.25rem;">
+        <button class="btn btn-outline" id="btn-print-audit-sheet" onclick="window.print()">
+          <i class="fa-solid fa-print"></i> Print / Save as PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: COLLEGE CSE PROJECT INFO & VIVA Q&A GUIDE
+       ======================================================================== -->
+  <div class="modal-overlay" id="modal-project-info">
+    <div class="modal-content modal-lg">
+      <button class="modal-close-btn" id="btn-close-project-modal">&times;</button>
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
+        <div style="width: 44px; height: 44px; background: var(--blue-100); color: var(--blue-700); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.35rem;">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div>
+          <h2 style="font-size: 1.45rem; color: var(--slate-900);">College CSE Capstone Demonstration Guide</h2>
+          <p style="font-size: 0.85rem; color: var(--slate-500);">System Architecture, Hardware Pinouts & Top 10 Viva Questions</p>
+        </div>
+      </div>
+
+      <!-- Overview Cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.75rem;">
+        <div style="background: var(--slate-50); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--slate-200);">
+          <div style="font-size: 0.75rem; color: var(--slate-500); text-transform: uppercase;">Architecture</div>
+          <div style="font-size: 0.95rem; font-weight: 700; color: var(--blue-900);">IoT Embedded + Web SPA</div>
+        </div>
+        <div style="background: var(--slate-50); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--slate-200);">
+          <div style="font-size: 0.75rem; color: var(--slate-500); text-transform: uppercase;">Microcontroller</div>
+          <div style="font-size: 0.95rem; font-weight: 700; color: var(--blue-900);">ESP32 Wi-Fi / BLE 32-bit</div>
+        </div>
+        <div style="background: var(--slate-50); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--slate-200);">
+          <div style="font-size: 0.75rem; color: var(--slate-500); text-transform: uppercase;">Sensors & Actuators</div>
+          <div style="font-size: 0.95rem; font-weight: 700; color: var(--blue-900);">YF-S201, HC-SR04, Relays</div>
+        </div>
+      </div>
+
+      <!-- Top Viva Questions Accordion -->
+      <h3 style="font-size: 1.15rem; color: var(--slate-900); margin-bottom: 1rem;">
+        <i class="fa-solid fa-circle-question" style="color: var(--blue-600);"></i> Top 10 CSE Project Viva Questions & Answers
+      </h3>
+
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <!-- Q1 -->
+        <div style="border: 1px solid var(--slate-200); border-radius: var(--radius-sm); overflow: hidden;">
+          <div class="viva-question-header" style="background: var(--slate-50); padding: 0.85rem 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.92rem;">
+            <span>1. How does the system handle unexpected municipal supply arrivals?</span>
+            <i class="fa-solid fa-chevron-down" style="transition: transform 0.2s;"></i>
+          </div>
+          <div style="padding: 1rem; font-size: 0.88rem; color: var(--slate-600); display: none; line-height: 1.6; background: var(--white); border-top: 1px solid var(--slate-200);">
+            The YF-S201 flow sensor and pressure transducer on the inlet line detect incoming water pressure within 5 seconds and trigger an interrupt on the ESP32. The microcontroller automatically energizes a 12V motorized solenoid valve to divert water to storage, sounds an alert chime, and monitors water depth via ultrasonic sensor (HC-SR04) to cut off the valve at 95% capacity, completely preventing tank overflow.
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div style="border: 1px solid var(--slate-200); border-radius: var(--radius-sm); overflow: hidden;">
+          <div class="viva-question-header" style="background: var(--slate-50); padding: 0.85rem 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.92rem;">
+            <span>2. What is the mathematical formula used for Rainwater Harvesting sizing?</span>
+            <i class="fa-solid fa-chevron-down" style="transition: transform 0.2s;"></i>
+          </div>
+          <div style="padding: 1rem; font-size: 0.88rem; color: var(--slate-600); display: none; line-height: 1.6; background: var(--white); border-top: 1px solid var(--slate-200);">
+            The harvestable yield formula is: <code>Annual Yield (Liters) = Rooftop Area (m²) × Annual Rainfall (mm) × Runoff Coefficient × Collection Efficiency</code>. For an RCC concrete terrace, the runoff coefficient is ~0.85 and first-flush filter efficiency is ~0.85.
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div style="border: 1px solid var(--slate-200); border-radius: var(--radius-sm); overflow: hidden;">
+          <div class="viva-question-header" style="background: var(--slate-50); padding: 0.85rem 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.92rem;">
+            <span>3. What is the difference between Greywater and Blackwater?</span>
+            <i class="fa-solid fa-chevron-down" style="transition: transform 0.2s;"></i>
+          </div>
+          <div style="padding: 1rem; font-size: 0.88rem; color: var(--slate-600); display: none; line-height: 1.6; background: var(--white); border-top: 1px solid var(--slate-200);">
+            Greywater originates from washbasins, showers, washing machines, and AC condensation. It contains soap and trace organic matter with low pathogens, making it easily treatable for reuse via bio-sand filters. Blackwater comes from toilets and kitchen grease traps, containing dangerous coliform pathogens, requiring full septic/STP anaerobic treatment.
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div style="border: 1px solid var(--slate-200); border-radius: var(--radius-sm); overflow: hidden;">
+          <div class="viva-question-header" style="background: var(--slate-50); padding: 0.85rem 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.92rem;">
+            <span>4. How does the system prevent pump dry running?</span>
+            <i class="fa-solid fa-chevron-down" style="transition: transform 0.2s;"></i>
+          </div>
+          <div style="padding: 1rem; font-size: 0.88rem; color: var(--slate-600); display: none; line-height: 1.6; background: var(--white); border-top: 1px solid var(--slate-200);">
+            A dual-sensor safety interlock is programmed: the motor relay only activates if the municipal inflow sensor confirms water presence OR the sump water level is above 20%. If inflow stops and sump runs dry, the controller de-energizes the pump relay in &lt; 2 seconds.
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div style="border: 1px solid var(--slate-200); border-radius: var(--radius-sm); overflow: hidden;">
+          <div class="viva-question-header" style="background: var(--slate-50); padding: 0.85rem 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.92rem;">
+            <span>5. What benchmark standard is used for household water consumption?</span>
+            <i class="fa-solid fa-chevron-down" style="transition: transform 0.2s;"></i>
+          </div>
+          <div style="padding: 1rem; font-size: 0.88rem; color: var(--slate-600); display: none; line-height: 1.6; background: var(--white); border-top: 1px solid var(--slate-200);">
+            The benchmark is aligned with the Bureau of Indian Standards (BIS IS:1172) and World Health Organization (WHO) standard of <strong>135 Liters per capita per day (lpcd)</strong> for urban domestic households with full plumbing.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Chart.js Engine -->
+  <script src="js/chart.min.js"></script>
+  
+  <!-- Fallback to CDN if local fails -->
+  <script>
+    if (typeof Chart === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"><\/script>');
+    }
+  </script>
+
+  <!-- Application Logic Modules -->
+  <script src="js/calculator.js"></script>
+  <script src="js/rainwater.js"></script>
+  <script src="js/iot-simulator.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
